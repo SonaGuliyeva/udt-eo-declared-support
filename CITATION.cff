@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Environmental enrichment of an urban digital twin with declared support"
+authors:
+  - family-names: Guliyeva
+    given-names: Sona
+    affiliation: "Politecnico di Torino"
+  - family-names: Boccardo
+    given-names: Piero
+    affiliation: "Politecnico di Torino"
+version: "0.1.0"
+date-released: "2026-11-26"
+license: MIT
+keywords:
+  - Earth observation
+  - urban digital twin
+  - declared support
+  - situational awareness
+  - GeoAI

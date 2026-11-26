@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/
+data/*.gpkg
+data/*.tif
+data/*.json
+.ipynb_checkpoints/
