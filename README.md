@@ -13,7 +13,7 @@ accompanies the paper presented at the 77th International Astronautical Congress
 Integrating Multi-Source Earth Observation Data into Urban Digital Twins for
 Data-Driven Decision-Making* (Politecnico di Torino), which extends it.
 
-![Pipeline architecture](docs/pipeline.png)
+![Catalogue-driven pipeline (thesis Figure 3-1)](docs/figure3-1_pipeline.png)
 
 ## Integration of each source's strengths
 
@@ -75,7 +75,7 @@ src/pipeline.py            four steps: harmonisation, perception, declared suppo
 src/catalogue_driver.py    catalogue-driven selection and attachment layer
 src/interannual_record.py  Sentinel-2 record of vegetation stress, 2018–2025
 src/sensitivity.py         one-at-a-time and Monte Carlo threshold sensitivity
-docs/pipeline.png          architecture figure (thesis Figure 3-1)
+docs/figure3-1_pipeline.png  architecture figure (thesis Figure 3-1)
 data/README.md             datasets, access conditions and output fields
 requirements.txt           Python dependencies
 ```
@@ -129,7 +129,7 @@ and the open-data configuration, the paper:
 > Earth observation data into urban digital twins for data-driven decision-making*
 > [Doctoral dissertation, Politecnico di Torino and Università degli Studi di Torino].
 
-> Guliyeva, S., Scolamiero, V., Boccardo, P., Di Rita, M., Vizireanu, A., & Alaskarov, E.
+> Guliyeva, S., Scolamiero, V., Boccardo, P., Di Rita, M., Kocoglu, B., Vizireanu, A., & Alaskarov, E.
 > (2026). Integrating multi-source Earth observation data into urban digital twin
 > architectures: Environmental data enrichment for the City of Turin. In *Proceedings of
 > the 77th International Astronautical Congress (IAC 2026)*. International Astronautical
