@@ -3,7 +3,7 @@
 Catalogue-driven enrichment
 ===========================
 Turns the lab's living geodata catalogue (Catalogo_geodati) into the control
-layer of the GeoAI pipeline: the catalogue is READ, the datasets relevant to
+layer of the enrichment pipeline: the catalogue is READ, the datasets relevant to
 each situational-awareness theme are SELECTED automatically, and each one is
 ATTACHED to the single city object model with a declared support.
 
@@ -13,26 +13,26 @@ the automation Sona asked for: "take automatically what is needed, enrich with
 other data, attach everything to one model."
 
 Situational awareness (Chapter 2 / OEI-F, Endsley 1995):
-    perception    -> the attached object attributes (what is sensed, stage 2-3)
-    comprehension -> the screening flags (what it means, stage 4)
+    perception    -> the attached object attributes (what is sensed, steps 2-3)
+    comprehension -> the screening flags (what it means, step 4)
     projection    -> out of scope (no forecasting), by design.
 
 Selection is transparent. If the catalogue carries an `sa_theme` column filled
 by the lab, it is used directly; otherwise the rule table below assigns a theme
 from the entry's category and title, and the assignment can be inspected.
 
-Depends on geoai_pipeline.py for the declared-support aggregation.
+Depends on pipeline.py for the declared-support aggregation.
 """
 from __future__ import annotations
 import os, re
 import numpy as np
 import pandas as pd
 import geopandas as gpd
-from geoai_pipeline import Config, aggregate_with_support
+from pipeline import Config, aggregate_with_support
 
 # ---- transparent fallback mapping: situational-awareness theme <- category/title
 THEME_RULES = {
-    "heat":       ["thermal", "lst", "temperatur", "sdgsat"],
+    "heat":       ["thermal", "termic", "lst", "temperatur", "sdgsat", "digi-therm"],
     "greenness":  ["ndvi", "vegeta", "alber", "bosco", "verde", "canopy",
                    "planetscope", "satellitare"],
     "drought":    ["ndmi", "ndwi", "moisture", "drought", "vci"],
@@ -114,7 +114,7 @@ def ingest_entry(entry: pd.Series, objects: gpd.GeoDataFrame, cfg: Config,
     theme = str(entry.get("sa_theme", ""))
     if cat in RASTER_CATS or str(entry.get("formato", "")).lower() in {"tif", "tiff", "img"}:
         # raster -> declared-support zonal statistics (perception layer)
-        px = cfg.opt_pixel_m if "satellitare" in cat.lower() else cfg.lst_pixel_m
+        px = float(entry.get("risoluzione_m", 10.0) or 10.0)   # native pixel size from the catalogue
         return aggregate_with_support(path, objects, layer, cfg, name, px)
     # vector: hazard / water / green -> overlap; points / lines -> distance
     method = "distance" if theme in {"stormwater"} or "stazion" in name.lower() else "overlap"
