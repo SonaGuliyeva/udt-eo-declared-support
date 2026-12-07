@@ -7,7 +7,8 @@ and every value is stored with its **declared support**: the geometry it was mea
 over, the number of sensor pixels behind it, and whether it describes the object itself
 (`measured`) or its surroundings (`context`).
 
-Case study: the northern part of Turin (Italy), 5,918 objects in six classes. The code
+Case study: the northern part of Turin (Italy), 6,000 objects in seven classes (82 road segments, buildings, vegetation objects,
+pedestrian areas, land-use areas, water bodies and bridges). The code
 accompanies the paper presented at the 77th International Astronautical Congress
 (IAC 2026) and Chapter 3 of the PhD thesis *Innovative Urban Environmental Management:
 Integrating Multi-Source Earth Observation Data into Urban Digital Twins for
@@ -63,8 +64,8 @@ An object for which no applicable criterion could be evaluated is reported as
 
 ### Main results (Turin)
 
-- Integrated snapshot 2025: 1,542 of 5,918 objects flagged (26.1%); every object assessed.
-- Open-data reference 2022: 1,808 objects flagged (30.6%); 567 pedestrian areas not assessed, because neither the 30 m thermal nor the 10 m optical pixel resolves them.
+- Integrated snapshot 2025: 1,592 of 6,000 objects flagged (26.5%); every object assessed.
+- Open-data reference 2022: 1,869 objects flagged (31.2%); 567 pedestrian areas not assessed, because neither the 30 m thermal nor the 10 m optical pixel resolves them.
 - Most of the difference comes from the finer data rather than the year: buildings flagged for surface heat fall from 318 to 101 and low greenness from 564 to 97, while pedestrian areas become assessable.
 - The interannual record singles out 2022 and 2025 without any year being designated in advance. The two summers differ in origin: in 2022 the vegetation was poor throughout the Po drought; in 2025 an exceptionally green spring was followed by the July heat, so the criterion is read as seasonal vegetation stress rather than drought.
 
@@ -112,7 +113,7 @@ IAC 2026 paper is its preliminary, published version: it applies open satellite 
 extends it with:
 
 - the declared-support specification (`ZONE_TYPE`, `NPIX`, `SUPPORT` = measured / context);
-- application to all 5,918 objects of the city model, with a third outcome, *not assessed*;
+- extension from the 82 road segments to all 6,000 objects of the city model, with a third outcome, *not assessed*;
 - the integrated 2025 snapshot (airborne thermal survey, PlanetScope, Sentinel-2, PGRA),
   with the open-data configuration of the paper as a 2022 reference;
 - the interannual record 2018–2025 and the drought criterion read as seasonal vegetation stress;
