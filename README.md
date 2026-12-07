@@ -1,0 +1,143 @@
+# Environmental enrichment of an urban digital twin with declared support
+
+A catalogue-driven, automated pipeline that integrates multi-source Earth observation
+(EO) data into the objects of a CityGML-based urban digital twin and screens them for
+environmental stress. Each indicator is taken from the source whose strength suits it,
+and every value is stored with its **declared support**: the geometry it was measured
+over, the number of sensor pixels behind it, and whether it describes the object itself
+(`measured`) or its surroundings (`context`).
+
+Case study: the northern part of Turin (Italy), 5,918 objects in six classes. The code
+accompanies the paper presented at the 77th International Astronautical Congress
+(IAC 2026) and Chapter 3 of the PhD thesis *Innovative Urban Environmental Management:
+Integrating Multi-Source Earth Observation Data into Urban Digital Twins for
+Data-Driven Decision-Making* (Politecnico di Torino), which extends it.
+
+![Catalogue-driven pipeline (thesis Figure 3-1)](docs/figure3-1_pipeline.png)
+
+## Integration of each source's strengths
+
+The screening is applied to an **integrated snapshot for the summer of 2025**, the summer
+for which the geodata catalogue holds the finest data. The open-data configuration of the
+published IAC 2026 study is kept as a **2022 reference**, to show what each added source
+contributes.
+
+| Criterion (component of risk) | Integrated snapshot, 2025 | Open-data reference, 2022 |
+|---|---|---|
+| (i) Low summer greenness (vulnerability) | PlanetScope, ~3 m, 15 Aug 2025 | Sentinel-2, 10 m |
+| (ii) Flood exposure (exposure) | PGRA medium-probability scenario | PGRA medium-probability scenario |
+| (iii) Surface heat (drought-related stress) | Airborne thermal survey, ~1 m, day 15 Aug 2025 | SDGSAT-1 TIS, 30 m, 22 Jul 2022 |
+| (iv) Drought impact on vegetation (vulnerability) | Sentinel-2 record 2018–2025 | Sentinel-2 record 2018–2025 |
+
+Sentinel-2 is the only source with both a long, regular record and the short-wave
+infrared band that NDMI requires, so the drought criterion and the interannual record
+rest on it in both configurations.
+
+## What the pipeline does
+
+One automated pass in four steps, driven by the geodata catalogue. The screening logic is
+explicit and rule-based: the reason an object is flagged can be read directly from its
+attributes. No machine learning is used.
+
+| Step | Module | Output |
+|---|---|---|
+| Catalogue control | `src/catalogue_driver.py` | selects the datasets for each situational-awareness theme and attaches them to the one object model; writes a manifest of the catalogue version used |
+| 1. Harmonisation | `src/pipeline.py` | ETRS89 / UTM 32N (EPSG:25832), clip to the area of interest, cloud masks (Sen2Cor SCL, PlanetScope UDM2), acquisition date per layer |
+| 2. Perception | `src/pipeline.py` | NDVI, NDWI, NDMI, NDRE; LST fields; robust drought anomaly |
+| 3. Aggregation with declared support | `src/pipeline.py` | per object: value, `ZONE_TYPE` (30 m ring for buildings, polygon otherwise), `NPIX`, `SUPPORT` |
+| 4. Screening | `src/pipeline.py` | four criteria, `N_APPLICABLE`, `N_EVALUATED`, `N_INDICATORS`, `SCREENING_FLAG` (stressed / not stressed / not assessed) |
+| Temporal dimension | `src/interannual_record.py` | per object and summer 2018–2025: vegetation stress; per class: share under stress |
+| Sensitivity | `src/sensitivity.py` | one-at-a-time and Monte Carlo (2,000 runs) threshold analysis, Jaccard index |
+
+### Screening criteria
+
+An object is flagged if it meets at least one criterion applicable to its class.
+
+- **(i) Low summer greenness:** August NDVI below 0.15 over the declared zone.
+- **(ii) Flood exposure:** at least 10% of the object within the PGRA medium-probability scenario.
+- **(iii) Surface heat:** LST above the upper quartile of the 82 road segments in the same scene (41.2 °C for SDGSAT-1 in 2022, 42.3 °C for the airborne day survey in 2025); buildings are evaluated on their 30 m ring.
+- **(iv) Drought impact on vegetation:** for objects with April NDVI above 0.15, robust z-score of the April-to-August decline of at least 1 for both NDVI and NDMI, with a leave-one-out baseline over the other summers of 2018–2025: z = (D_t − median) / (1.4826 × MAD).
+
+An object for which no applicable criterion could be evaluated is reported as
+*not assessed*, never as *not stressed*.
+
+### Main results (Turin)
+
+- Integrated snapshot 2025: 1,542 of 5,918 objects flagged (26.1%); every object assessed.
+- Open-data reference 2022: 1,808 objects flagged (30.6%); 567 pedestrian areas not assessed, because neither the 30 m thermal nor the 10 m optical pixel resolves them.
+- Most of the difference comes from the finer data rather than the year: buildings flagged for surface heat fall from 318 to 101 and low greenness from 564 to 97, while pedestrian areas become assessable.
+- The interannual record singles out 2022 and 2025 without any year being designated in advance. The two summers differ in origin: in 2022 the vegetation was poor throughout the Po drought; in 2025 an exceptionally green spring was followed by the July heat, so the criterion is read as seasonal vegetation stress rather than drought.
+
+## Repository layout
+
+```
+src/pipeline.py            four steps: harmonisation, perception, declared support, screening
+src/catalogue_driver.py    catalogue-driven selection and attachment layer
+src/interannual_record.py  Sentinel-2 record of vegetation stress, 2018–2025
+src/sensitivity.py         one-at-a-time and Monte Carlo threshold sensitivity
+docs/figure3-1_pipeline.png  architecture figure (thesis Figure 3-1)
+data/README.md             datasets, access conditions and output fields
+requirements.txt           Python dependencies
+```
+
+## Requirements and use
+
+Python 3.11+.
+
+```bash
+pip install -r requirements.txt
+cd src
+python pipeline.py --snapshot 2025     # integrated snapshot
+python pipeline.py --snapshot 2022     # open-data reference
+python interannual_record.py           # temporal dimension, 2018–2025
+python sensitivity.py ../out/objects_enriched_2025.gpkg ../out/roads_lst_2025.csv
+python catalogue_driver.py             # read the catalogue, select, attach to the object model
+```
+
+Paths and thresholds are set in the `Config` dataclass and the `SNAPSHOTS` dictionary of
+`src/pipeline.py`. Each run writes an enriched GeoPackage per configuration and a JSON
+report with the heat threshold, the source of each criterion and the counts per class.
+
+## Data availability
+
+See `data/README.md`. Sentinel-2 and SDGSAT-1 are open; PlanetScope is commercial.
+Airborne, mobile-mapping and municipal vector data are provided by the City of Turin and
+the research group under their own terms and are not redistributed here.
+
+## Citation
+
+The code implements the method of **Chapter 3 of the doctoral dissertation** below. The
+IAC 2026 paper is its preliminary, published version: it applies open satellite data
+(Sentinel-2, SDGSAT-1) and the PGRA maps to the 82 road segments. The dissertation chapter
+extends it with:
+
+- the declared-support specification (`ZONE_TYPE`, `NPIX`, `SUPPORT` = measured / context);
+- application to all 5,918 objects of the city model, with a third outcome, *not assessed*;
+- the integrated 2025 snapshot (airborne thermal survey, PlanetScope, Sentinel-2, PGRA),
+  with the open-data configuration of the paper as a 2022 reference;
+- the interannual record 2018–2025 and the drought criterion read as seasonal vegetation stress;
+- independent checks against Copernicus EMS EMSR192, the European Drought Observatory and
+  the European State of the Climate 2025.
+
+In the dissertation, low summer greenness is the August NDVI alone; the paper combined it
+with ground sealing, which is near-constant outside the road corridors.
+
+If you use this code, please cite the dissertation and, for the road-network application
+and the open-data configuration, the paper:
+
+> Guliyeva, S. (2027). *Innovative urban environmental management: Integrating multi-source
+> Earth observation data into urban digital twins for data-driven decision-making*
+> [Doctoral dissertation, Politecnico di Torino and Università degli Studi di Torino].
+
+> Guliyeva, S., Scolamiero, V., Boccardo, P., Di Rita, M., Kocoglu, B., Vizireanu, A., & Alaskarov, E.
+> (2026). Integrating multi-source Earth observation data into urban digital twin
+> architectures: Environmental data enrichment for the City of Turin. In *Proceedings of
+> the 77th International Astronautical Congress (IAC 2026)*. International Astronautical
+> Federation. https://dl.iafastro.directory/event/IAC-2026/paper/110750/
+
+A `CITATION.cff` file is included. The link to the dissertation and a DOI for the archived
+release will be added once they are available.
+
+## License
+
+Code: MIT License (`LICENSE`). Data and their licences are described in `data/README.md`.
