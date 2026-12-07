@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper below."
+message: "If you use this software, please cite the dissertation below and the paper in references."
 title: "Environmental enrichment of an urban digital twin with declared support"
 authors:
   - family-names: Guliyeva
@@ -20,23 +20,34 @@ keywords:
   - situational awareness
   - environmental risk screening
 preferred-citation:
-  type: conference-paper
-  title: "Integrating multi-source Earth observation data into urban digital twin architectures: Environmental data enrichment for the City of Turin"
+  type: thesis
+  thesis-type: "Doctoral dissertation"
+  title: "Innovative Urban Environmental Management: Integrating Multi-Source Earth Observation Data into Urban Digital Twins for Data-Driven Decision-Making"
   authors:
     - family-names: Guliyeva
       given-names: Sona
-    - family-names: Scolamiero
-      given-names: V.
-    - family-names: Boccardo
-      given-names: Piero
-    - family-names: Di Rita
-      given-names: M.
-    - family-names: Vizireanu
-      given-names: A.
-    - family-names: Alaskarov
-      given-names: E.
-  collection-title: "Proceedings of the 77th International Astronautical Congress (IAC 2026)"
-  publisher:
-    name: "International Astronautical Federation"
-  year: 2026
-  url: "https://dl.iafastro.directory/event/IAC-2026/paper/110750/"
+  institution:
+    name: "Politecnico di Torino and Università degli Studi di Torino"
+  year: 2027
+  notes: "Chapter 3: Environmental enrichment of an urban digital twin"
+references:
+  - type: conference-paper
+    title: "Integrating multi-source Earth observation data into urban digital twin architectures: Environmental data enrichment for the City of Turin"
+    authors:
+      - family-names: Guliyeva
+        given-names: Sona
+      - family-names: Scolamiero
+        given-names: V.
+      - family-names: Boccardo
+        given-names: Piero
+      - family-names: Di Rita
+        given-names: M.
+      - family-names: Vizireanu
+        given-names: A.
+      - family-names: Alaskarov
+        given-names: E.
+    collection-title: "Proceedings of the 77th International Astronautical Congress (IAC 2026)"
+    publisher:
+      name: "International Astronautical Federation"
+    year: 2026
+    url: "https://dl.iafastro.directory/event/IAC-2026/paper/110750/"
