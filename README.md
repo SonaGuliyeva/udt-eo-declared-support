@@ -106,7 +106,28 @@ the research group under their own terms and are not redistributed here.
 
 ## Citation
 
-If you use this code, please cite:
+The code implements the method of **Chapter 3 of the doctoral dissertation** below. The
+IAC 2026 paper is its preliminary, published version: it applies open satellite data
+(Sentinel-2, SDGSAT-1) and the PGRA maps to the 82 road segments. The dissertation chapter
+extends it with:
+
+- the declared-support specification (`ZONE_TYPE`, `NPIX`, `SUPPORT` = measured / context);
+- application to all 5,918 objects of the city model, with a third outcome, *not assessed*;
+- the integrated 2025 snapshot (airborne thermal survey, PlanetScope, Sentinel-2, PGRA),
+  with the open-data configuration of the paper as a 2022 reference;
+- the interannual record 2018–2025 and the drought criterion read as seasonal vegetation stress;
+- independent checks against Copernicus EMS EMSR192, the European Drought Observatory and
+  the European State of the Climate 2025.
+
+In the dissertation, low summer greenness is the August NDVI alone; the paper combined it
+with ground sealing, which is near-constant outside the road corridors.
+
+If you use this code, please cite the dissertation and, for the road-network application
+and the open-data configuration, the paper:
+
+> Guliyeva, S. (2027). *Innovative urban environmental management: Integrating multi-source
+> Earth observation data into urban digital twins for data-driven decision-making*
+> [Doctoral dissertation, Politecnico di Torino and Università degli Studi di Torino].
 
 > Guliyeva, S., Scolamiero, V., Boccardo, P., Di Rita, M., Vizireanu, A., & Alaskarov, E.
 > (2026). Integrating multi-source Earth observation data into urban digital twin
@@ -114,8 +135,8 @@ If you use this code, please cite:
 > the 77th International Astronautical Congress (IAC 2026)*. International Astronautical
 > Federation. https://dl.iafastro.directory/event/IAC-2026/paper/110750/
 
-A `CITATION.cff` file is included. A DOI for the archived release will be added on
-publication.
+A `CITATION.cff` file is included. The link to the dissertation and a DOI for the archived
+release will be added once they are available.
 
 ## License
 
