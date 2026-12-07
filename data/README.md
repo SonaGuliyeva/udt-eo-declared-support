@@ -1,32 +1,37 @@
 # Data description and availability
 
-This file documents the datasets used and produced by the pipeline. Raw imagery and
-municipal layers are not redistributed in this repository; each is available under the
-conditions below.
+Raw imagery and municipal layers are not redistributed in this repository. Each source
+is available under the conditions below.
 
-## Inputs
+## Inputs and the role of each source
 
-| Dataset | Resolution | Access |
-|---|---|---|
-| Sentinel-2 MSI | 10–20 m | free, full and open (Copernicus) |
-| SDGSAT-1 thermal / multispectral | 30 m / 10 m | free, after registration (Open Science Program) |
-| PlanetScope (8-band SR) | ~3 m | commercial licence (Planet) |
-| Airborne LiDAR + orthophoto (Leica CityMapper-2) | 0.5 m / 5 cm | commissioned survey, City of Turin |
-| Mobile mapping (RIEGL) | — | commissioned survey, City of Turin |
-| PGRA flood hazard scenarios | vector | Po River District Authority |
-| Municipal vector layers (CTC, Geoportale) | vector | City of Turin geodata catalogue (Catalogo_geodati) |
+| Source | Spatial detail | Acquisition | Role in the twin | Access |
+|---|---|---|---|---|
+| Airborne survey (Leica CityMapper-2) | orthophoto 5 cm (R, G, B, NIR); LiDAR DTM/DSM | January 2022 | geometry; terrain (HAND, 2 m) | City of Turin, research group |
+| Mobile mapping (RIEGL VMY-2) | point cloud | January–February 2025 | road condition (PCI) | City of Turin, research group |
+| Sentinel-2 MSI L2A | 10–20 m | April and August, 2018–2025 | time series; drought impact; greenness (2022 reference) | free and open (Copernicus Data Space Ecosystem) |
+| SDGSAT-1 TIS | 30 m | 22 July 2022 | surface heat (2022 open-data reference) | free after registration (Open Science Program) |
+| Airborne thermal (IGI Dual Digi-THERM) | ~1 m, with 16 cm RGB | day 15 Aug, night 16 Aug 2025 | surface heat (2025) | research group |
+| PlanetScope 8-band SR | ~3 m | 15 August 2025 | low summer greenness (2025) | commercial licence (Planet) |
+| Municipal topographic database (DB_TOPOGRAFICO_TO) | vector | December 2025 | object geometry and identifiers | City of Turin |
+| PGRA flood-hazard scenarios | vector | January 2024 | flood exposure | Po River District Authority |
+| Copernicus EMS EMSR192 | vector | November 2016 | independent check of flood exposure | free (Copernicus EMS) |
 
 ## Outputs
 
-- `objects_enriched.gpkg` — the six object classes with their indicators, declared
-  support (`measured`/`context`), and screening flags.
-- `*_report.json` — per-run processing report.
-- `*_catalogue_manifest.csv` — which catalogue version and datasets produced the model.
-- Indicator catalogue — one row per field: unit, source, sensor resolution, support,
+- `objects_enriched_2025.gpkg`, `objects_enriched_2022.gpkg`: the six object classes
+  (buildings, vegetation, pedestrian areas, land-use areas, water bodies, bridges) with,
+  for each indicator, the value, `ZONE_TYPE`, `NPIX_<field>`, `SUPPORT_<field>` and the
+  source and date, plus the criteria (`GREEN`, `FLOOD`, `HEAT`, `DROUGHT`: yes / no /
+  empty where not applicable), `N_APPLICABLE`, `N_EVALUATED`, `N_INDICATORS` and
+  `SCREENING_FLAG`.
+- `*_report.json`: heat threshold, source of each criterion and counts per class.
+- `interannual_record.csv`, `interannual_record_summary.json`: stress per object and
+  summer 2018–2025, share under stress per class, median April and August NDVI.
+- `*_catalogue_manifest.csv`: which catalogue version and datasets produced the model.
+- Indicator catalogue: one row per field with unit, source, sensor resolution, support,
   update cycle, licence and completeness.
 
-## Reproducibility
-
-The published object-level figures are reproduced exactly from the inputs by the
-scripts in `src/`. The declared-support rule applied to the published continuous fields
-reproduces the published object values.
+The enriched object dataset is published as a GeoPackage in ETRS89 / UTM 32N together
+with the 82 analysed road segments, the study area, the PGRA scenarios, the observed 2016
+flood extent and the CityGML 2.0 model.
