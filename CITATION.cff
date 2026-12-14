@@ -7,6 +7,7 @@ authors:
     given-names: Sona
     affiliation: "Politecnico di Torino"
 version: "1.0.0"
+doi: "10.5281/zenodo.25204007"
 date-released: "2026-12-14"
 license: MIT
 repository-code: "https://github.com/SonaGuliyeva/udt-eo-declared-support"
