@@ -141,7 +141,7 @@ and the open-data configuration, the paper:
 To cite the code itself:
 
 > Guliyeva, S. (2026). *Environmental enrichment of an urban digital twin with declared support*
-> (Version 1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25204007
+> (Version 1.0) [Source code]. Zenodo. https://doi.org/10.5281/zenodo.25204007
 
 A `CITATION.cff` file is included, so the "Cite this repository" button on GitHub gives the
 reference in APA and BibTeX. The link to the dissertation will be added once it is available.
