@@ -32,6 +32,7 @@ is available under the conditions below.
 - Indicator catalogue: one row per field with unit, source, sensor resolution, support,
   update cycle, licence and completeness.
 
-The enriched object dataset is published as a GeoPackage in ETRS89 / UTM 32N together
+The enriched object dataset is produced as a GeoPackage in ETRS89 / UTM 32N, together
 with the 82 analysed road segments, the study area, the PGRA scenarios, the observed 2016
-flood extent and the CityGML 2.0 model.
+flood extent and the CityGML 2.0 model. It is not included in this repository, because
+several inputs cannot be redistributed, and is available from the author on request.
