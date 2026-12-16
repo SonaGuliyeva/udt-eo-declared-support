@@ -6,7 +6,7 @@ authors:
   - family-names: Guliyeva
     given-names: Sona
     affiliation: "Politecnico di Torino"
-version: "1.1.0"
+version: "1.0.0"
 date-released: "2026-12-16"
 license: MIT
 repository-code: "https://github.com/SonaGuliyeva/udt-eo-declared-support"

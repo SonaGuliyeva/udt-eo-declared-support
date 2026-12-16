@@ -146,7 +146,7 @@ and the open-data configuration, the paper:
 To cite the code itself:
 
 > Guliyeva, S. (2026). *Environmental enrichment of an urban digital twin with declared support*
-> (Version 1.1) [Source code]. Zenodo. https://doi.org/10.5281/zenodo.25204006
+> (Version 1.0) [Source code]. Zenodo. https://doi.org/10.5281/zenodo.25204006
 
 The DOI above always resolves to the latest version; the DOI of each version is shown on
 its Zenodo page.
@@ -154,12 +154,11 @@ its Zenodo page.
 A `CITATION.cff` file is included, so the "Cite this repository" button on GitHub gives the
 reference in APA and BibTeX. The link to the dissertation will be added once it is available.
 
-## Version history
+## Updates
 
-- **1.1.0 (December 2026):** flood exposure is evaluated for every object class, including
+- **16 December 2026:** flood exposure is evaluated for every object class, including
   vegetation objects and pedestrian areas. In Turin, 1,719 objects (28.6%) are flagged in 2025
   and 1,990 (33.2%) in the 2022 reference.
-- **1.0.0 (December 2026):** first release.
 
 ## License
 
