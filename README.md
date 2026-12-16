@@ -1,6 +1,6 @@
 # Environmental enrichment of an urban digital twin with declared support
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25204007.svg)](https://doi.org/10.5281/zenodo.25204007)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25204006.svg)](https://doi.org/10.5281/zenodo.25204006)
 
 A catalogue-driven, automated pipeline that integrates multi-source Earth observation
 (EO) data into the objects of a CityGML-based urban digital twin and screens them for
@@ -61,13 +61,18 @@ An object is flagged if it meets at least one criterion applicable to its class.
 - **(iii) Surface heat:** LST above the upper quartile of the 82 road segments in the same scene (41.2 °C for SDGSAT-1 in 2022, 42.3 °C for the airborne day survey in 2025); buildings are evaluated on their 30 m ring.
 - **(iv) Drought impact on vegetation:** for objects with April NDVI above 0.15, robust z-score of the April-to-August decline of at least 1 for both NDVI and NDMI, with a leave-one-out baseline over the other summers of 2018–2025: z = (D_t − median) / (1.4826 × MAD).
 
+The criteria applicable to each class are: all four for road segments and land-use areas;
+flood exposure, surface heat and low greenness for buildings and pedestrian areas; flood
+exposure, surface heat and drought impact for vegetation objects; and flood exposure only for
+water bodies and bridges. Flood exposure is thus evaluated for every class.
+
 An object for which no applicable criterion could be evaluated is reported as
 *not assessed*, never as *not stressed*.
 
 ### Main results (Turin)
 
-- Integrated snapshot 2025: 1,592 of 6,000 objects flagged (26.5%); every object assessed.
-- Open-data reference 2022: 1,869 objects flagged (31.2%); 567 pedestrian areas not assessed, because neither the 30 m thermal nor the 10 m optical pixel resolves them.
+- Integrated snapshot 2025: 1,719 of 6,000 objects flagged (28.6%); every applicable criterion evaluated for every object. 468 objects lie within the PGRA medium-probability scenario, 433 of them on land; 187 objects meet two criteria or more.
+- Open-data reference 2022: 1,990 objects flagged (33.2%); 567 pedestrian areas could be assessed only for flood exposure, because neither the 30 m thermal nor the 10 m optical pixel resolves them for heat and greenness.
 - Most of the difference comes from the finer data rather than the year: buildings flagged for surface heat fall from 318 to 101 and low greenness from 564 to 97, while pedestrian areas become assessable.
 - The interannual record singles out 2022 and 2025 without any year being designated in advance. The two summers differ in origin: in 2022 the vegetation was poor throughout the Po drought; in 2025 an exceptionally green spring was followed by the July heat, so the criterion is read as seasonal vegetation stress rather than drought.
 
@@ -141,10 +146,20 @@ and the open-data configuration, the paper:
 To cite the code itself:
 
 > Guliyeva, S. (2026). *Environmental enrichment of an urban digital twin with declared support*
-> (Version 1.0) [Source code]. Zenodo. https://doi.org/10.5281/zenodo.25204007
+> (Version 1.1) [Source code]. Zenodo. https://doi.org/10.5281/zenodo.25204006
+
+The DOI above always resolves to the latest version; the DOI of each version is shown on
+its Zenodo page.
 
 A `CITATION.cff` file is included, so the "Cite this repository" button on GitHub gives the
 reference in APA and BibTeX. The link to the dissertation will be added once it is available.
+
+## Version history
+
+- **1.1.0 (December 2026):** flood exposure is evaluated for every object class, including
+  vegetation objects and pedestrian areas. In Turin, 1,719 objects (28.6%) are flagged in 2025
+  and 1,990 (33.2%) in the 2022 reference.
+- **1.0.0 (December 2026):** first release.
 
 ## License
 

@@ -70,8 +70,8 @@ class Config:
     # which criteria apply to which class
     applies: dict = field(default_factory=lambda: {
         "buildings":        {"flood", "heat", "greenness"},
-        "vegetation":       {"heat", "drought"},
-        "pedestrian_areas": {"heat", "greenness"},
+        "vegetation":       {"flood", "heat", "drought"},
+        "pedestrian_areas": {"flood", "heat", "greenness"},
         "land_use":         {"flood", "heat", "greenness", "drought"},
         "water":            {"flood"},
         "bridges":          {"flood"},
