@@ -66,14 +66,20 @@ flood exposure, surface heat and low greenness for buildings and pedestrian area
 exposure, surface heat and drought impact for vegetation objects; and flood exposure only for
 water bodies and bridges. Flood exposure is thus evaluated for every class.
 
+Surface heat and low greenness are evaluated only on *measured* values, that is, where the
+object's zone covers at least one whole pixel; for a smaller object the value is a *context*
+value, which describes its surroundings, and the criterion is left not evaluated. The drought
+criterion compares each zone with its own record in the other summers and also uses context
+values.
+
 An object for which no applicable criterion could be evaluated is reported as
 *not assessed*, never as *not stressed*.
 
 ### Main results (Turin)
 
-- Integrated snapshot 2025: 1,719 of 6,000 objects flagged (28.6%); every applicable criterion evaluated for every object. 468 objects lie within the PGRA medium-probability scenario, 433 of them on land; 187 objects meet two criteria or more.
+- Integrated snapshot 2025: 1,705 of 6,000 objects flagged (28.4%); every object assessed. 468 objects lie within the PGRA medium-probability scenario, 433 of them on land; 179 objects meet two criteria or more.
 - Open-data reference 2022: 1,990 objects flagged (33.2%); 567 pedestrian areas could be assessed only for flood exposure, because neither the 30 m thermal nor the 10 m optical pixel resolves them for heat and greenness.
-- Most of the difference comes from the finer data rather than the year: buildings flagged for surface heat fall from 318 to 101 and low greenness from 564 to 97, while pedestrian areas become assessable.
+- Most of the difference comes from the finer data rather than the year: buildings flagged for surface heat fall from 318 to 101 and low greenness from 564 to 75, while pedestrian areas become assessable.
 - The interannual record singles out 2022 and 2025 without any year being designated in advance. The two summers differ in origin: in 2022 the vegetation was poor throughout the Po drought; in 2025 an exceptionally green spring was followed by the July heat, so the criterion is read as seasonal vegetation stress rather than drought.
 
 ## Repository layout
@@ -154,8 +160,9 @@ reference in APA and BibTeX. The link to the dissertation will be added once it 
 ## Updates
 
 - **16 December 2026:** flood exposure is evaluated for every object class, including
-  vegetation objects and pedestrian areas. In Turin, 1,719 objects (28.6%) are flagged in 2025
-  and 1,990 (33.2%) in the 2022 reference.
+  vegetation objects and pedestrian areas, and surface heat and low greenness are evaluated only
+  on measured values in both snapshots. In Turin, 1,705 objects (28.4%) are flagged in 2025 and
+  1,990 (33.2%) in the 2022 reference.
 
 ## License
 

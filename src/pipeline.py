@@ -217,17 +217,24 @@ def heat_threshold(cfg: Config, lst_raster: str, pixel_m: float) -> float:
 
 def criteria(df: pd.DataFrame, layer: str, cfg: Config, t_heat: float) -> pd.DataFrame:
     """Evaluate the four criteria. Each is 'yes' / 'no', or None where it does
-    not apply to the class or its input is missing."""
+    not apply to the class or its input is missing. Surface heat and low
+    greenness are evaluated only on measured values (the zone covers at least
+    one whole pixel); a context value leaves the criterion not evaluated. The
+    drought criterion compares each zone with its own record and also uses
+    context values."""
     app = cfg.applies[layer]
     def tri(cond, ok):
         return [("yes" if c else "no") if o else None for c, o in zip(cond, ok)]
+    def measured(name):
+        col = f"SUPPORT_{name}"
+        return df[col].eq("measured") if col in df else pd.Series(True, index=df.index)
     out = pd.DataFrame(index=df.index)
     if "greenness" in app and "NDVI_AUG" in df:
-        out["GREEN"] = tri(df["NDVI_AUG"] < cfg.th_ndvi_green, df["NDVI_AUG"].notna())
+        out["GREEN"] = tri(df["NDVI_AUG"] < cfg.th_ndvi_green, df["NDVI_AUG"].notna() & measured("NDVI_AUG"))
     if "flood" in app and "PGRA_PCT" in df:
         out["FLOOD"] = tri(df["PGRA_PCT"] >= cfg.th_flood_pct, df["PGRA_PCT"].notna())
     if "heat" in app and "LST" in df:
-        out["HEAT"] = tri(df["LST"] > t_heat, df["LST"].notna())
+        out["HEAT"] = tri(df["LST"] > t_heat, df["LST"].notna() & measured("LST"))
     if "drought" in app and {"Z_NDVI", "Z_NDMI", "NDVI_APR"} <= set(df.columns):
         ok = df[["Z_NDVI", "Z_NDMI"]].notna().all(axis=1) & (df["NDVI_APR"] > cfg.th_spring_ndvi)
         out["DROUGHT"] = tri((df["Z_NDVI"] >= cfg.th_drought_z) & (df["Z_NDMI"] >= cfg.th_drought_z), ok)
