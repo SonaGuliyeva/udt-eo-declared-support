@@ -9,7 +9,7 @@ is available under the conditions below.
 |---|---|---|---|---|
 | Airborne survey (Leica CityMapper-2) | orthophoto 5 cm (R, G, B, NIR); LiDAR DTM/DSM | January 2022 | geometry; terrain (HAND, 2 m) | City of Turin, research group |
 | Mobile mapping (RIEGL VMY-2) | point cloud | January–February 2025 | road condition (PCI) | City of Turin, research group |
-| Sentinel-2 MSI L2A | 10–20 m | April and August, 2018–2025 | time series; drought impact; greenness (2022 reference) | free and open (Copernicus Data Space Ecosystem) |
+| Sentinel-2 MSI L2A | 10–20 m | one scene per season, 2018–2025: 22 Apr 2018, 30 Apr 2019, 11 Apr 2020, 14 Apr 2021, 19 Apr 2022, 26 Apr 2023, 13 Apr 2024, 25 Apr 2025; 10 Aug 2018, 3 Aug 2019, 7 Aug 2020, 9 Aug 2021, 2 Aug 2022, 7 Aug 2023, 8 Aug 2024, 5 Aug 2025 | time series; drought impact; greenness (2022 reference) | free and open (Copernicus Data Space Ecosystem) |
 | SDGSAT-1 TIS | 30 m | 22 July 2022 | surface heat (2022 open-data reference) | free after registration (Open Science Program) |
 | Airborne thermal (IGI Dual Digi-THERM) | ~1 m, with 16 cm RGB | day 15 Aug, night 16 Aug 2025 | surface heat (2025) | research group |
 | PlanetScope 8-band SR | ~3 m | 15 August 2025 | low summer greenness (2025) | commercial licence (Planet) |

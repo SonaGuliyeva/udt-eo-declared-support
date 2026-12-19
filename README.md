@@ -79,8 +79,9 @@ An object for which no applicable criterion could be evaluated is reported as
 
 - Integrated snapshot 2025: 1,705 of 6,000 objects flagged (28.4%); every object assessed. 468 objects lie within the PGRA medium-probability scenario, 433 of them on land; 179 objects meet two criteria or more.
 - Open-data reference 2022: 1,990 objects flagged (33.2%); 567 pedestrian areas could be assessed only for flood exposure, because neither the 30 m thermal nor the 10 m optical pixel resolves them for heat and greenness.
-- Most of the difference comes from the finer data rather than the year: buildings flagged for surface heat fall from 318 to 101 and low greenness from 564 to 75, while pedestrian areas become assessable.
+- Most of the difference comes from the different sources rather than the year: buildings flagged for surface heat fall from 318 to 101 (the 30 m ring is measured at 1 m instead of being mixed with the roofs at 30 m) and low greenness from 564 to 75, while pedestrian areas become assessable. The greenness difference is due to the sensors, not their pixel size: aggregated to 10 m, PlanetScope flags 55 of the 415 objects that Sentinel-2 flags, against 54 at 3 m, because its August NDVI over the same zones is higher (median difference 0.05 to 0.07). The 0.15 threshold is therefore not transferable between sensors without cross-calibration.
 - The interannual record singles out 2022 and 2025 without any year being designated in advance. The two summers differ in origin: in 2022 the vegetation was poor throughout the Po drought; in 2025 an exceptionally green spring was followed by the July heat, so the criterion is read as seasonal vegetation stress rather than drought.
+- The drought norm does not depend on the two stressed summers: with both 2022 and 2025 removed from the baseline, the objects flagged for drought impact rise from 637 to 779 (2025) and from 847 to 919 (2022), 92% and 93% of the leave-one-out flags remain, and the two summers keep the highest shares under stress.
 
 ## Repository layout
 
@@ -89,6 +90,7 @@ src/pipeline.py            four steps: harmonisation, perception, declared suppo
 src/catalogue_driver.py    catalogue-driven selection and attachment layer
 src/interannual_record.py  Sentinel-2 record of vegetation stress, 2018–2025
 src/sensitivity.py         one-at-a-time and Monte Carlo threshold sensitivity
+src/robustness_checks.py   drought norm without 2022 and 2025; low greenness with PlanetScope at 10 m
 docs/figure3-1_pipeline.png  architecture figure (thesis Figure 3-1)
 data/README.md             datasets, access conditions and output fields
 requirements.txt           Python dependencies
@@ -106,6 +108,8 @@ python pipeline.py --snapshot 2022     # open-data reference
 python interannual_record.py           # temporal dimension, 2018–2025
 python sensitivity.py ../out/objects_enriched_2025.gpkg ../out/roads_lst_2025.csv
 python catalogue_driver.py             # read the catalogue, select, attach to the object model
+python robustness_checks.py norm  OBJECTS.gpkg S2_FIELDS_DIR
+python robustness_checks.py ps10m OBJECTS.gpkg PSSCENE_DIR   # needs the licensed PlanetScope tiles
 ```
 
 Paths and thresholds are set in the `Config` dataclass and the `SNAPSHOTS` dictionary of
