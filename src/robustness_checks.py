@@ -19,9 +19,11 @@ Two robustness checks of the 2025 screening (Section 3.3)
 
 Result for Turin (dissertation, Chapter 3):
   1. flagged for drought impact, leave-one-out -> leave-both-out:
-     2025: 637 -> 779, 2022: 847 -> 919; 92% and 93% of the leave-one-out flags
+     2025: 644 -> 779, 2022: 869 -> 960; 92% and 94% of the leave-one-out flags
      remain; 2022 and 2025 keep the highest shares of vegetation objects and
-     land-use areas under stress (24.1-28.8% against 3.7-20.6%).
+     land-use areas under stress (24.1-30.4% against 3.7-20.6%). The leave-one-out
+     counts reproduce the stored flags of vegetation objects and land-use areas
+     exactly in 2022 and for 99.8% of them in 2025.
   2. of the 415 buildings, pedestrian areas and land-use areas flagged with
      Sentinel-2, PlanetScope flags 54 at 3 m and 55 at 10 m: the difference is
      due to the sensors (spectral response, calibration, date), not pixel size.
@@ -32,8 +34,10 @@ Usage:
   python robustness_checks.py norm  OBJECTS.gpkg S2_FIELDS_DIR
   python robustness_checks.py ps10m OBJECTS.gpkg PSSCENE_DIR [DATE=20250815]
 
-S2_FIELDS_DIR holds {ndvi,ndmi}_{year}_{APR,AUG}.tif (the published raster
-fields); PSSCENE_DIR holds the *_AnalyticMS_SR_8b_clip.tif and *_udm2_clip.tif
+S2_FIELDS_DIR holds {ndvi,ndmi}_{year}_{APR,AUG}.tif, the Sentinel-2 index
+rasters of the analysis, each on its delivered grid (7.18 m; April 2022 on
+14.4 m, not resampled: resampling it changes the 2022 decline and, through the
+norm, every year's anomaly); PSSCENE_DIR holds the *_AnalyticMS_SR_8b_clip.tif and *_udm2_clip.tif
 tiles of the date.
 """
 from __future__ import annotations
