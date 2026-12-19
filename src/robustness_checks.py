@@ -36,8 +36,10 @@ Usage:
 
 S2_FIELDS_DIR holds {ndvi,ndmi}_{year}_{APR,AUG}.tif, the Sentinel-2 index
 rasters of the analysis, each on its delivered grid (7.18 m; April 2022 on
-14.4 m, not resampled: resampling it changes the 2022 decline and, through the
-norm, every year's anomaly); PSSCENE_DIR holds the *_AnalyticMS_SR_8b_clip.tif and *_udm2_clip.tif
+14.4 m). Where a native-grid copy {index}_{year}_{month}_native*.tif exists (as
+for April 2022 in the published raster fields), it is used instead: the 7.18 m
+copy changes the zonal means of small objects and, through the norm, every
+year's anomaly. PSSCENE_DIR holds the *_AnalyticMS_SR_8b_clip.tif and *_udm2_clip.tif
 tiles of the date.
 """
 from __future__ import annotations
@@ -76,12 +78,18 @@ def robust_z(decline: pd.DataFrame, t: int, exclude: list[int]) -> pd.Series:
     return (decline[t] - med) / mad.replace(0, np.nan)
 
 
+def field_path(fields: str, index: str, year: int, month: str) -> str:
+    """Prefer a native-grid copy (e.g. ndvi_2022_APR_native14m.tif) where one exists."""
+    native = glob.glob(os.path.join(fields, f"{index}_{year}_{month}_native*.tif"))
+    return native[0] if native else os.path.join(fields, f"{index}_{year}_{month}.tif")
+
+
 def check_norm(objects: str, fields: str, layers=("vegetation", "land_use", "roads_82")) -> None:
     tot = {}
     for layer in layers:
         g = gpd.read_file(objects, layer=layer)
         z = zones(g, layer)
-        v = {(i, y, m): zonal_mean(os.path.join(fields, f"{i}_{y}_{m}.tif"), z)
+        v = {(i, y, m): zonal_mean(field_path(fields, i, y, m), z)
              for i in ("ndvi", "ndmi") for y in YEARS for m in ("APR", "AUG")}
         dec = {i: pd.DataFrame({y: v[(i, y, "APR")] - v[(i, y, "AUG")] for y in YEARS})
                for i in ("ndvi", "ndmi")}
